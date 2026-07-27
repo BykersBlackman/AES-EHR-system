@@ -1,0 +1,24 @@
+// Diagram 1: System Architecture Overview
+digraph {
+	nodesep=0.6 rankdir=TB ranksep=0.8 size="8,10!"
+	UI [label="User Interface
+(Flask Web App)"]
+	Auth [label="Authentication Module
+(OTP & Patient Hash Key)"]
+	Dash [label="Dashboard
+/ Record Access"]
+	Policy [label="Context-Aware
+Policy Engine"]
+	KMS [label="Key Management System
+(AESKeyManager)"]
+	Enc [label="AES-GCM
+Encryption/Decryption Module"]
+	Data [label="Data Layer
+(Synthetic EHR Records)"]
+	UI -> Auth
+	Auth -> Dash
+	Dash -> Policy
+	Policy -> KMS
+	KMS -> Enc
+	Enc -> Data
+}
